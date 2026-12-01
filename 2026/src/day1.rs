@@ -1,77 +1,49 @@
-use anyhow::anyhow;
-use anyhow::{Context, Result};
+use anyhow::{Result};
 use aoc_runner_derive::{aoc, aoc_generator};
+use std::collections::HashMap;
 
-#[derive(Debug)]
-enum Direction {
-    Left,
-    Right
-}
-
-impl TryFrom<char> for Direction {
-    type Error = anyhow::Error;
-
-    fn try_from(c: char) -> Result<Self> {
-        match c {
-            'L' => Ok(Direction::Left),
-            'R' => Ok(Direction::Right),
-            other => Err(anyhow!("invalid direction: {other:?}")),
-        }
-    }
-}
-
-#[derive(Debug)]
-struct Rotation {
-    dir:  Direction,
-    dist: i16
-}
 
 #[aoc_generator(day1)]
-fn input_generator(input: &str) -> Result<Vec<Rotation>> {
+fn input_generator(input: &str) -> Result<Vec<i32>> {
     input.lines()
-	.map(|line| {
-	    let (dir_str, dist_str) = line.split_at(1);
-	    let dir  = Direction::try_from(
-		dir_str
-		.chars()
-		.next()
-		.context("empty direction")?
-	    )?;
-	    let dist = dist_str.parse()?;
-	    Ok(Rotation{ dir, dist })
-	})
+	.map(|line| Ok(line.parse()?))
 	.collect()
 }
 
 #[aoc(day1, part1)]
-fn part1(input: &Vec<Rotation>) -> i16 {
-    let mut pos: i16 = 50;
-    let mut zeroes: i16 = 0;
+fn part1(input: &Vec<i32>) -> i32 {
+	let mut counts = HashMap::new();
 
-    for rot in input {
-	//println!("{:?}", pos); 
-	//println!("{:?}", rot);
-	match rot.dir {
-	    Direction::Left => {
-		pos = (pos - rot.dist).rem_euclid(100);
-	    },
-	    Direction::Right => {
-		pos = (pos + rot.dist).rem_euclid(100);
-	    }
+    for num in input {
+		*counts.entry(num).or_insert(0) += 1;
 	}
 	
-	if pos == 0 {
-	    zeroes += 1;
+	let mut freqs: Vec<(&i32, usize)> = counts.into_iter().collect();
+	freqs.sort_by_key(|t| std::cmp::Reverse(t.1));
+	//println!("{:?}", &freqs[..=2]);
+	
+	let answer = freqs[..=2].into_iter().map(|e| *e.0).reduce(|acc, e| acc * e).unwrap();
+	answer
+}
+
+#[aoc(day1, part2)]
+fn part2(input: &Vec<i32>) -> i32 {
+	let mut counts = HashMap::new();
+
+    for num in input {
+		*counts.entry(num).or_insert(0) += 1;
 	}
-    }
-    
-    zeroes
+	
+	let mut freqs: Vec<(&i32, usize)> = counts.into_iter().collect();
+	freqs.sort_by_key(|t| t.1);
+	//println!("{:?}", &freqs[..=2]);
+	
+	let answer = freqs[..=2].into_iter().map(|e| *e.0).reduce(|acc, e| acc * e).unwrap();
+	answer
 }
 
 #[cfg(test)]
 mod tests {
-    use super::{Rotation};
-
     #[test]
     fn sample1() {
 	assert!(true);
