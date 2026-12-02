@@ -48,7 +48,7 @@ fn get_colors_by_dist(start_wp: char) -> Vec<char> {
 	let n = colors.len();
 
 	let start = colors.iter().position(|e| *e == start_wp).unwrap();
-	colors.iter().rev().cycle().skip(n - 1 - start % n).take(n).copied().collect()
+	colors.iter().rev().cycle().skip(n - 1 - start).take(n).copied().collect()
 }
 
 fn get_next_instruction(start_wp: char, instructions: &mut HashMap<char, i32>) -> Result<char> {
