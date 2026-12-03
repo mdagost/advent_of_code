@@ -134,15 +134,6 @@ mod tests {
 		trees
 	}
 
-	fn setup_diag() -> HashSet<Tree> {
-		let mut trees = HashSet::new();
-		trees.insert((0, 1));
-		trees.insert((1, 4));
-		trees.insert((3, 0));
-		trees.insert((4, 3));
-		trees
-	}
-
     #[test]
     fn test_complete_square() {
 		let trees = setup();	
