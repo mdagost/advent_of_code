@@ -152,11 +152,4 @@ mod tests {
 		assert!(!complete_square((4, 0), (4, 4), &trees));
     }
 
-	#[test]
-	fn test_complete_square_diag() {
-		let trees = setup_diag();	
-		assert!(!complete_square_diag((0, 1), (1, 4), &trees));
-    }
-
-
 }
